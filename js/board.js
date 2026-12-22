@@ -17,14 +17,21 @@
   var device = null;
   function deviceId() {
     if (device) return device;
-    try { device = localStorage.getItem('ohl-device'); } catch (e) {}
+    /* 這組代碼會跟著成績公開,所以只給排行榜用(cr-device),不能跟 8 棒接力認人的代碼共用。
+       以前上過榜的人沿用舊的 ohl-device,舊成績才認得出是自己。 */
+    try {
+      device = localStorage.getItem('cr-device');
+      if (!device && (localStorage.getItem('scramble-best') || localStorage.getItem('bump-best')) &&
+          localStorage.getItem('ohl-device') !== localStorage.getItem('relay-device')) device = localStorage.getItem('ohl-device');
+    } catch (e) {}
     if (!device || device.length < 8) {
       device = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
         : 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
-      try { localStorage.setItem('ohl-device', device); } catch (e) {}
     }
+    try { localStorage.setItem('cr-device', device); } catch (e) {}
     return device;
   }
+  deviceId(); /* 開頁就定下來:等玩完才定,會把這一局的紀錄誤認成「以前上過榜」 */
 
   /* 暱稱:求生與撞人賽共用 */
   function getNick() {
