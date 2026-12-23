@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>十字路口求生</title>
-<meta http-equiv="refresh" content="0; url=survive/index.html">
-<script>
-  /* file:// 和 itch.io 不會自動開資料夾的 index.html,只有 GitHub Pages 用短網址 */
-  location.replace(/github\.io$/.test(location.hostname) ? 'survive/' : 'survive/index.html');
+<script id="own-domain">
+  if (location.hostname === 'onholdlab.github.io') location.replace('https://onholdlab.com/crossroad/' + location.search + location.hash);
+  /* file:// 和 itch.io 不會自動開資料夾的 index.html,一律寫完整路徑 */
+  else location.replace('survive/index.html' + location.search + location.hash);
 </script>
+<noscript><meta http-equiv="refresh" content="0; url=survive/index.html"></noscript>
 <script data-goatcounter="https://onholdlab.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>

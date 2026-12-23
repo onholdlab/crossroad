@@ -9,6 +9,11 @@
 
 # 開發規則（Claude Code 與 Codex 共用）
 
+## 線上版在官網
+
+- 線上版只有 https://onholdlab.com/crossroad/，檔案在 onholdlab/onholdlab.github.io 的 `crossroad/`。**要改就去那裡改**，這個 repo 只留程式碼當紀錄，內容可能比線上版舊。
+- 從 github.io 打開會自動轉到官網（規格：`tests/own-domain.spec.js`）。
+
 ## 規格先行（SDD）
 
 規格＝本檔上面的 Review guidelines、README，加上 `tests/` 裡的測試。改行為一律照這個順序：
